@@ -263,6 +263,7 @@ def test_sources_raise_on_non_200_http_status(mock_sleep_recorder):
     )
 
     import pytest
+
     with pytest.raises(SourceAPIError) as exc_info:
         list(okta.collect(time_window=tw))
     assert "Okta API returned HTTP 400" in str(exc_info.value)
@@ -272,6 +273,7 @@ def test_safe_parse_json_memory_safety():
     resp_oversized = MagicMock(spec=requests.Response)
     resp_oversized.headers = {"Content-Length": "30000000"}  # 30 MB
     import pytest
+
     with pytest.raises(SourceAPIError) as exc_info:
         safe_parse_json(resp_oversized, max_bytes=1000000)
     assert "exceeds safety ceiling" in str(exc_info.value)

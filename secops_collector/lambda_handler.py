@@ -91,7 +91,9 @@ def lambda_handler(event: Any, context: Any = None) -> Dict[str, Any]:
 
     remaining_time_fn = None
     if context is not None and hasattr(context, "get_remaining_time_in_millis"):
-        remaining_time_fn = lambda: context.get_remaining_time_in_millis() / 1000.0
+
+        def remaining_time_fn() -> float:
+            return context.get_remaining_time_in_millis() / 1000.0
 
     try:
         config = _parse_event_config(event_dict)
