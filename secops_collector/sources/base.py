@@ -39,9 +39,7 @@ def safe_parse_json(response: requests.Response, max_bytes: int = MAX_RESPONSE_B
     content = getattr(response, "content", None)
     if isinstance(content, (bytes, bytearray, str)):
         if len(content) > max_bytes:
-            raise SourceAPIError(
-                f"Response body ({len(content)} bytes) exceeds safety ceiling ({max_bytes} bytes)."
-            )
+            raise SourceAPIError(f"Response body ({len(content)} bytes) exceeds safety ceiling ({max_bytes} bytes).")
         try:
             return json.loads(content)
         except (json.JSONDecodeError, TypeError) as exc:

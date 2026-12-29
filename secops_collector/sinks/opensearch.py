@@ -91,7 +91,7 @@ class OpenSearchSink(BaseSink):
         if has_errors:
             error_details = []
             for item in items:
-                for action_name, action_data in item.items():
+                for action_data in item.values():
                     if isinstance(action_data, dict) and action_data.get("error"):
                         err_obj = action_data.get("error")
                         doc_id = action_data.get("_id", "unknown")

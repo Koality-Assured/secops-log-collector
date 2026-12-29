@@ -162,7 +162,13 @@ def test_opensearch_sink_partial_bulk_errors_raises(sample_batch, mock_sleep_rec
         "errors": True,
         "items": [
             {"index": {"_id": "evt_101", "status": 201}},
-            {"index": {"_id": "evt_102", "status": 400, "error": {"type": "mapper_parsing_exception", "reason": "failed to parse"}}},
+            {
+                "index": {
+                    "_id": "evt_102",
+                    "status": 400,
+                    "error": {"type": "mapper_parsing_exception", "reason": "failed to parse"},
+                }
+            },
         ],
     }
     sink.session.post = MagicMock(return_value=mock_resp)

@@ -105,11 +105,15 @@ def test_pipeline_failure_handling(mock_sleep_recorder):
 
 
 def test_pipeline_graceful_shutdown_on_timeout():
-    config = CollectorConfig(source_type="okta", sink_types=["logscale"], secrets_backend="memory", state_backend="memory")
-    secrets = DictionarySecretProvider({
-        "secops-okta-credentials": {"okta_url": "https://example.okta.com", "okta_token": "tok_123"},
-        "secops-sink-logscale-credentials": {"token": "ls_tok"},
-    })
+    config = CollectorConfig(
+        source_type="okta", sink_types=["logscale"], secrets_backend="memory", state_backend="memory"
+    )
+    secrets = DictionarySecretProvider(
+        {
+            "secops-okta-credentials": {"okta_url": "https://example.okta.com", "okta_token": "tok_123"},
+            "secops-sink-logscale-credentials": {"token": "ls_tok"},
+        }
+    )
     state = InMemoryStateStore()
     pipeline = IngestionPipeline(config=config, secret_provider=secrets, state_store=state)
 
@@ -145,11 +149,15 @@ def test_pipeline_graceful_shutdown_on_timeout():
 
 
 def test_pipeline_partial_sink_delivery_raises():
-    config = CollectorConfig(source_type="okta", sink_types=["logscale"], secrets_backend="memory", state_backend="memory")
-    secrets = DictionarySecretProvider({
-        "secops-okta-credentials": {"okta_url": "https://example.okta.com", "okta_token": "tok_123"},
-        "secops-sink-logscale-credentials": {"token": "ls_tok"},
-    })
+    config = CollectorConfig(
+        source_type="okta", sink_types=["logscale"], secrets_backend="memory", state_backend="memory"
+    )
+    secrets = DictionarySecretProvider(
+        {
+            "secops-okta-credentials": {"okta_url": "https://example.okta.com", "okta_token": "tok_123"},
+            "secops-sink-logscale-credentials": {"token": "ls_tok"},
+        }
+    )
     state = InMemoryStateStore()
     pipeline = IngestionPipeline(config=config, secret_provider=secrets, state_store=state)
 
